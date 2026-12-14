@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamu Itu Apa?</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0a0a;color:white;font-family:sans-serif;text-align:center;padding:20px}
+.card{max-width:420px;width:100%}
+h1{font-size:32px;letter-spacing:1px}
+p{color:#aaa}
+input{width:100%;padding:15px;border-radius:15px;border:1px solid #333;background:#111;color:white;font-size:18px;text-align:center;outline:none}
+button{margin-top:15px;width:100%;padding:15px;border:none;border-radius:15px;background:white;color:black;font-size:18px;font-weight:bold;cursor:pointer}
+#result{display:none;margin-top:25px;padding:25px;border-radius:20px;background:#111;border:1px solid #333}
+#emoji{font-size:60px}
+#auraname{font-size:24px;font-weight:bold;margin:10px 0}
+#desc{color:#ccc;line-height:1.6}
+#share{margin-top:15px;background:#222;color:white;border:1px solid #444}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>KAMU ITU APA?</h1>
+<p>Ketik nama kamu. Liat aura kamu apa.</p>
+<input id="nama" placeholder="Nama kamu..." maxlength="20">
+<button onclick="cek()">LIHAT AURA GUE</button>
+<div id="result">
+<div id="emoji"></div>
+<div id="auraname"></div>
+<div id="desc"></div>
+<button id="share" onclick="share()">Bagikan Hasil</button>
+</div>
+<p><small>dibuat oleh feyy.prnamaa - Cicurug</small></p>
+</div>
+<script>
+const data=[
+{emoji:"🔴",name:"Aura Merah - Petarung",desc:"Lu keliatan kalem di luar, tapi di dalem bahaya. Setia ke sedikit orang, ditakuti banyak orang. Lu gak mulai masalah, lu yang ngabisin masalah."},
+{emoji:"🔵",name:"Aura Biru - Pemikir Tenang",desc:"Lu mikir dulu sebelum ngomong. Orang ngerasa aman kalo deket lu. Lu orang yang dicari pas semua lagi berantakan."},
+{emoji:"🟢",name:"Aura Hijau - Penyembuh",desc:"Lu terlalu peduli, bahkan ke orang yang gak peduli sama lu. Energi lu nyembuhin orang lain, tapi jangan lupa nyembuhin diri sendiri."},
+{emoji:"🟣",name:"Aura Ungu - Misterius",desc:"Gak ada yang bener-bener tau apa yang lu pikirin. Lu diem, tapi otak lu udah 10 langkah di depan."},
+{emoji:"🟡",name:"Aura Emas - Main Character",desc:"Dimana pun lu pergi, lu jadi pusatnya. Bukan karena lu caper, tapi karena lu emang lahir buat beda."},
+{emoji:"⚫",name:"Aura Hitam - Pejuang Diam",desc:"Lu udah ngalamin banyak hal, tapi lu gak pernah cerita ke siapa-siapa. Lu senyum, lu kerja, lu bertahan. Tipe paling kuat."},
+{emoji:"⚪",name:"Aura Putih - Tulus",desc:"Lu masih percaya sama orang baik. Di dunia yang banyak fake, lu tetep real. Langka."},
+{emoji:"🧡",name:"Aura Orange - Si Paling Seru",desc:"Lu hidup buat seru-seruan, buat chaos, buat begadang. Hidup bareng lu gak pernah ngebosenin."}
+];
+function cek(){
+let n=document.getElementById('nama').value.trim();
+if(!n){alert('Ketik nama dulu!');return;}
+let total=0; for(let c of n) total+=c.charCodeAt(0);
+let pick=data[total%data.length];
+document.getElementById('result').style.display='block';
+document.getElementById('emoji').innerText=pick.emoji;
+document.getElementById('auraname').innerText=n+" - "+pick.name;
+document.getElementById('desc').innerText=pick.desc;
+window.hasil=n+" - "+pick.name;
+}
+function share(){
+let text="Aura gue: "+window.hasil+" - Cek aura lu: https://feyy18.github.io/what-are-you/";
+if(navigator.share){navigator.share({text:text})}
+else{navigator.clipboard.writeText(text); alert('Udah ke-copy! Tinggal paste ke status!');}
+}
+</script>
+</body>
+</html>
